@@ -1,5 +1,7 @@
 # CHANGELOG — Le Comptoir
 
+## 24/11/2026 — Mise à plat (v7.7, lot 4) : statut unique En pause ; mission « Prêt pour le tournoi (lot A) » passée « En attente » (limite de 5 projets actifs, R58)
+
 ## 16/11/2026 — Séance de captures de Kinder : 3 missions closes
 - Séance de captures de Kinder : Retours du terrain, Stock et courses (étapes 1 à 8) et C1 Courses closes sur son « tout est bon » (test final avec capture, validation finale) ; plus aucune mission de ce projet en attente de capture (R36). Chantier : Point complet sur l'atelier (v7.3).
 
