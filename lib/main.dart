@@ -8,6 +8,7 @@ import 'depot_associations.dart';
 import 'ecran_caisse.dart';
 import 'ecran_racine.dart';
 import 'firebase_options.dart';
+import 'partage.dart';
 import 'theme.dart';
 
 Future<void> main() async {
@@ -30,6 +31,7 @@ class LeComptoir extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: cleNavigateur,
       title: 'Le Comptoir',
       theme: themeComptoir(),
       home: accueil,

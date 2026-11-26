@@ -1277,3 +1277,17 @@ Tu es la session mère du lot A « Prêt pour le tournoi » de Le Comptoir (temp
 10. Clôture (A10, R11) : N3, puis vérification par une autre IA dans une conversation neuve sur Sonnet (capture et verdict par critère de fin du lot A, 18.5). En cas d'échec, retour en phase 6 sur les seuls critères échoués. Puis documentation et CHANGELOG, branche poussée, APK de recette 1.5.0 ; rappel à Kinder : installer 1.5.0 sur tous les téléphones du week-end, essai à blanc vendredi sur deux téléphones (vraie coupure de réseau, connexion Google). Fusion dans main seulement sur accord écrit de Kinder ; la mission ne passe « Close » qu'après son test final avec capture.
 Parle à Kinder en français, en termes fonctionnels, une seule question à la fois, UNE option avec sa justification.
 ```
+
+### 18.7 Cadrages (phase 5, session mère, 12/11/2026)
+
+**Cadrage A1 — Enregistrer sur le téléphone (décision 76 ; critères de T1 repris tels quels : (1) les six fichiers — modèle, données de l'association, export d'un tournoi, comparateur, classeur de l'événement, liste de courses — proposent « Enregistrer sur le téléphone » et « Partager » ; (2) « Enregistrer » ouvre le choix du dossier et le fichier y est, lisible ; (3) annuler le choix ne montre aucune erreur ; (4) aucune dépendance ajoutée). Preuve : N1 + N2.**
+- Stratégie : dans `lib/partage.dart`, ajouter une remise commune « choix » (feuille du bas à deux boutons : « Enregistrer sur le téléphone » / « Partager ») ; « Partager » garde `Share.shareXFiles` tel quel ; « Enregistrer » appelle `FilePicker.saveFile(fileName, bytes, …)` de `file_picker` 11.0.3 (déjà accordé). Annulation du choix de dossier (retour nul) = silence, aucun message d'erreur ; une vraie erreur garde le message d'erreur actuel de l'écran.
+- Les six points d'appel (`ecran_extraction.dart` ×3, `ecran_bilan.dart`, `ecran_classeur.dart`, `ecran_comparateur.dart`, `ecran_courses.dart` liste texte) passent par la même remise ; les types `Partageur` / `PartageurOctets` et les paramètres injectables des écrans restent, pour que les tests existants passent sans modification. Texte : la liste de courses part en `.txt` (octets UTF-8).
+- Ne pas faire : aucune dépendance (ni `pubspec.yaml`, ni `pubspec.lock`), aucune permission de stockage ajoutée si `saveFile` n'en demande pas, aucune modification des calculs, du contenu des fichiers ni des règles d'accès.
+- Fichiers touchés attendus : `lib/partage.dart`, les six écrans ci-dessus (libellés des boutons seulement), tests unitaires de la remise, un parcours Android court (`integration_test/`) pour N2.
+- Preuve N1 : `flutter analyze`, `flutter test`, `powershell -File tests_regles/lancer.ps1`. Preuve N2 : sur l'émulateur LC2, enregistrement réel d'un fichier (service du téléphone) et relecture du fichier.
+
+**Suivi du lot A** (une ligne par étape close)
+
+| Étape | État | Date | Critères |
+|---|---|---|---|
