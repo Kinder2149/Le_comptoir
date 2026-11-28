@@ -11,6 +11,8 @@ MISSION : Retours du terrain (décisions 68 à 74, plan et critères validés pa
 MISSION : Plan initial (étapes 1 à 14) — En attente (1)
   Détail : application complète (étapes 1 à 15), mais le test unique de Kinder sur téléphones (RECETTE.md) n'est pas fait et aucun critère de fin n'est écrit : pas close
 MISSION : Publication Play Store (application en test fermé, constat Play Console du 2026-11-28 ; reste : accès à la production, voir section 12) — En attente (2)
+MISSION : Débloquer le passage en production sur le Play Store (demandée par Kinder le 2026-11-28) — En attente (6)
+  Détail : constat Play Console du 2026-11-28 : les 3 conditions de Google sont remplies (version de test fermé, au moins 12 testeurs, 14 jours) et le bouton « Demander à publier en production » est présent ; Kinder signale des problèmes : message ou blocage exact à décrire au cadrage
 MISSION : Stock et courses (étapes 1 à 8) — Close
   Détail : Close le 16/11/2026 (test final de Kinder avec capture : « tout est bon » ; validation finale de Kinder)
 MISSION : Menu, événement et courses (B1 à B6, plan validé le 29/10/2026) — En attente (3)

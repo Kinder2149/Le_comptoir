@@ -1,5 +1,8 @@
 # CHANGELOG — Le Comptoir
 
+## 2026-11-28 — Mission ajoutée : débloquer le passage en production
+- Demandée par Kinder. Conditions de test fermé constatées remplies ; blocage à décrire.
+
 ## 2026-11-28 — Statuts à jour (chantier final, étape 1)
 - Banc d'essai : réflexion faite le 18/11 (plan E1 à E7 validé, branche claude/cadrage-banc), statut « Plan prêt différé ». Publication : application en test fermé. « Retours du terrain » close le 16/11 dans la ligne PHASE. Ligne « Publié » ajoutée en section 1.
 
