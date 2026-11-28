@@ -1,5 +1,8 @@
 # CHANGELOG — Le Comptoir
 
+## 2026-11-28 — Statuts à jour (chantier final, étape 1)
+- Missions « Retours du terrain », « Stock et courses » et « C1 » closes le 16/11 (mention de Kinder, fiche de Le_Comptoir, commit d884b61) ; ligne PHASE corrigée ; ligne « Publié » ajoutée en section 1.
+
 ## 13/11/2026 — Calcul du club, V8 : page de l'article en cinq cartes
 - La boîte de dialogue de l'article devient une page entière en cinq cartes (Identité, Mesure, Composition, Provenance et rayon, Consommation habituelle) ; « Enregistrer » principal, « Supprimer » en brique avec confirmation ; aucun champ ne se chevauche à 360 px ; mêmes données enregistrées. 656 tests verts.
 
