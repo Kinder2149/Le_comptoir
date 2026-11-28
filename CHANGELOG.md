@@ -1,5 +1,8 @@
 # CHANGELOG — Le Comptoir
 
+## 2026-11-28 — Statuts à jour (chantier final, étape 1)
+- Banc d'essai : réflexion faite le 18/11 (plan E1 à E7 validé, branche claude/cadrage-banc), statut « Plan prêt différé ». Publication : application en test fermé. « Retours du terrain » close le 16/11 dans la ligne PHASE. Ligne « Publié » ajoutée en section 1.
+
 ## 24/11/2026 — Mise à plat (v7.7, lot 4) : statut unique En pause ; mission « Prêt pour le tournoi (lot A) » passée « En attente » (limite de 5 projets actifs, R58)
 
 ## 16/11/2026 — Séance de captures de Kinder : 3 missions closes
