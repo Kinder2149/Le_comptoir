@@ -41,7 +41,7 @@ IDÉES PARQUÉES :
 
 ## 1. Vision
 
-**Publié : test fermé** (dernière mise à jour le 07/10/2026 ; Play Console, constat du 2026-11-28)
+**Publié : test fermé depuis le 07/10/2026** (dernière mise à jour le 07/10/2026 ; Play Console, constat du 2026-11-28)
 Application mobile de caisse pour les buvettes associatives lors
 d'événements sportifs (souvent sur un week-end). Encaisser vite (icônes
 illustrées, total automatique), fonctionner sans réseau, et obtenir un
