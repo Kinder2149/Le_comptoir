@@ -1,5 +1,9 @@
 # CHANGELOG — Le Comptoir
 
+## 2026-11-30 — Fiche remise d'aplomb (accord de Kinder : « Oui, corrige les fiches »)
+
+- Deux missions de publication réunies en une ; mission « Calcul du club » (branche claude/calcul-club) ajoutée à cette fiche.
+
 ## 2026-11-28 — Mission ajoutée : débloquer le passage en production
 - Demandée par Kinder. Conditions de test fermé constatées remplies ; blocage à décrire.
 
