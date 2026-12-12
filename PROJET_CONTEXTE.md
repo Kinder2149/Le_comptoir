@@ -8,7 +8,7 @@ MISSION : aucune
 REPRISE
   Fait : application en place ; missions closes (Ergonomie, Retours du terrain, Stock et courses, C1, Préparer l'événement) ; lot A « Prêt pour le tournoi » en reprise (A1, A4 à A6 faites ; A2, A3, A7, A8 en partie ; A9 à faire ; A10 commencée).
   Reste : lot A (A2, A3, A7, A9, A8, A10), puis les missions en attente de la section 13 (plan initial, publication Play Store, Menu, banc d'essai, clôture du tournoi, calcul du club).
-  Prochaine action : À trancher par Kinder : reprendre le lot A à l'étape A2 par une session mère, ou garder le projet en pause ?
+  Prochaine action : Aucune : projet en pause (décision de Kinder, 2026-12-12) ; à sa reprise : reprendre le lot A à l'étape A2 par une session mère, ou garder le projet en pause ?
   Branche : claude/lot-a-tournoi (dépôt Le_Comptoir) ; claude/calcul-club (dossier Le_Comptoir_calcul_club)
   Date : 2026-12-12
 SERVICES : section 2
