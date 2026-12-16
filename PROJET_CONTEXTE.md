@@ -1,35 +1,47 @@
 # PROJET_CONTEXTE — Le Comptoir
 
-## STATUT — fait foi pour les statuts (lu par Pilotage et par le tableau de mission)
+**Famille** : Proche-petit groupe
+**Dernière mise à jour** : 2026-12-16
+
+## STATUT — fait foi pour les statuts (lu par Pilotage)
 
 ```
 STATUT DU PROJET : En pause
 MISSION : aucune
 REPRISE
-  Fait : application en place ; missions closes (Ergonomie, Retours du terrain, Stock et courses, C1, Préparer l'événement) ; lot A « Prêt pour le tournoi » en reprise (A1, A4 à A6 faites ; A2, A3, A7, A8 en partie ; A9 à faire ; A10 commencée).
-  Reste : lot A (A2, A3, A7, A9, A8, A10), puis les missions en attente de la section 13 (plan initial, publication Play Store, Menu, banc d'essai, clôture du tournoi, calcul du club).
-  Prochaine action : Aucune : projet en pause (décision de Kinder, 2026-12-12) ; à sa reprise : reprendre le lot A à l'étape A2 par une session mère, ou garder le projet en pause ?
+  Fait : application en place (version 1.5.0+6) ; missions closes au CHANGELOG ; lot A « Prêt pour le tournoi » commencé (A1, A4 à A6 faites ; A2, A3, A7, A8 en partie ; A9 à faire ; A10 commencée) ; « Calcul du club » (1.6.0) en Plan prêt sur sa branche.
+  Reste : les missions de la section 9, dans l'ordre.
+  Prochaine action : À trancher par Kinder : à la reprise du projet (en pause depuis le 2026-12-12), reprendre le lot A à l'étape A2 par une session mère, lancer d'abord « Calcul du club », ou garder le projet en pause ?
   Branche : claude/lot-a-tournoi (dépôt Le_Comptoir) ; claude/calcul-club (dossier Le_Comptoir_calcul_club)
-  Date : 2026-12-12
+  Date : 2026-12-16
 SERVICES : section 2
 IDÉES PARQUÉES :
   - Bloc « matériel » (après la mission Ergonomie de la gestion, case « Matériel » réservée)
-  - Paiement carte avec Monetico (exploration, rien de figé)
+  - Paiement carte avec Monetico (exploration, rien de figé ; détail au CHANGELOG du 2026-12-16)
   - Front : missions (b) caisse, (c) accueil/association, (e) bilan/paramètres, (f) finitions ((d) et les menus de (e) repris par la décision 61)
 ```
 
-## 1. Vision
+## 1. IDENTITÉ
 
-**Publié : test fermé depuis le 07/10/2026** (dernière mise à jour le 07/10/2026 ; Play Console, constat du 2026-11-28)
-Application mobile de caisse pour les buvettes associatives lors
-d'événements sportifs (souvent sur un week-end). Encaisser vite (icônes
-illustrées, total automatique), fonctionner sans réseau, et obtenir un
-bilan détaillé et analysé en fin d'événement.
+| Champ | Valeur |
+|---|---|
+| Nom | Le Comptoir |
+| Famille | Proche-petit groupe |
+| Type | Mobile |
+| Profil de design | à vérifier (aucun profil choisi au figeage ; identité visuelle : décision 31) |
+| Objectif (1 phrase) | Caisse mobile pour les buvettes associatives d'événements sportifs : encaisser vite (icônes illustrées, total automatique), sans réseau, avec un bilan détaillé en fin d'événement. |
+| Statut | Voir le bloc STATUT en tête de fichier |
+| Publié | test fermé depuis le 07/10/2026 (dernière mise à jour le 07/10/2026 ; Play Console, constat du 2026-11-28) |
+| Utilisateurs | les responsables, gestionnaires et bénévoles d'une association (un club visé pour l'instant) |
+| Dernière mise à jour | 2026-12-16 |
 
-## 2. Structure
-Association → menus et événements → caisses → ventes.
-L'association est l'entité mère : c'est le même club qui organise toutes
-les buvettes de la saison.
+## 2. STACK ET SERVICES
+
+**Frontend :** Flutter — Dart — application Android `fr.lecomptoir.le_comptoir` (version 1.5.0+6 sur `claude/lot-a-tournoi`)
+**Backend :** aucun serveur ; Firebase (connexion anonyme et Google, base Firestore, règles d'accès)
+**Base de données :** Firestore `(default)`, mode natif, europe-west3 (Francfort, irréversible) ; projet `le-comptoir-60ba8` (n° 522645235489), plan Spark gratuit
+**Dépendances accordées :** firebase_core, firebase_auth, cloud_firestore, google_sign_in, image_picker, qr_flutter, mobile_scanner, share_plus, excel, file_picker, archive
+**Fichiers hors git** : `lib/firebase_options.dart`, `android/app/google-services.json` (configuration publique Firebase), `android/key.properties` ; clé d'envoi `V:\DEV\keys\le-comptoir-upload.jks`.
 
 **Services** (R84 ; aucun service = écrire « aucun ». Jamais de clé ni de mot de passe ici)
 
@@ -38,56 +50,44 @@ les buvettes de la saison.
 | Firebase (base Firestore, stockage de fichiers, règles) | Données partagées entre téléphones de l'association | firebase (ligne de commande) | connecté (PC fixe, 2026-12-12) |
 | Google Play Console | Publication sur le Play Store (test fermé) | Kinder | à vérifier (constat du 2026-11-28) |
 
----
+## 3. ARCHITECTURE
 
-## 3. Rôles
-- Responsable : crée l'association. Tous les droits. Seul à nommer ou
-  retirer des gestionnaires et à supprimer l'association.
-  Connexion Google.
-- Gestionnaire : mêmes droits que le responsable, sauf la gestion des
-  gestionnaires. Connexion Google obligatoire.
-- Bénévole : rejoint avec le code de l'association et son prénom, sans
-  compte. Voit uniquement les événements en cours (pas les menus, pas les
-  événements passés, pas les bilans du club). Ouvre une caisse à son nom
-  et ne corrige que sa caisse.
+Association → menus et événements → caisses → ventes. L'association est l'entité mère : le même club organise toutes les buvettes de la saison.
+- Responsable : crée l'association ; tous les droits ; seul à nommer ou retirer des gestionnaires et à supprimer l'association ; connexion Google.
+- Gestionnaire : mêmes droits sauf la gestion des gestionnaires ; connexion Google obligatoire.
+- Bénévole : rejoint avec le code de l'association et son prénom, sans compte ; voit uniquement les événements en cours ; ouvre une caisse à son nom et ne corrige que sa caisse.
 
-## 4. Fonctionnalités
-- Menus réutilisables et modifiables, prix par produit, suivi du stock
-  optionnel par produit ; type de produit (composé avec recette, à l'unité,
-  à la part, au litre) et consommation par personne et par jour (décisions 36 et 42).
-- Images : modèle fourni intégré à l'application ; photo ajoutée par
-  l'association réduite en vignette et stockée avec le produit.
-- Événement : menu associé et modes de paiement autorisés ; seuls ces
-  modes apparaissent dans la caisse.
-- Caisse : icônes illustrées, total automatique, bouton facultatif de
-  monnaie à rendre (on saisit la somme reçue, ex. « 20 € », la caisse
-  affiche ce qu'il faut rendre), fonctionnement sans réseau, envoi
-  automatique des ventes dès que le réseau revient, corrections et
-  annulations tracées (qui, quand, montant).
-- Clôture : chaque bénévole clôture sa caisse et voit son récapitulatif
-  (total par mode de paiement), pour compter son fond de caisse et le
-  remettre ; l'événement se clôture quand toutes les caisses sont
-  clôturées et envoyées ; clôture forcée possible par un gestionnaire
-  identifié, avec signalement des ventes manquantes dans le bilan.
-- Suivi en direct (gestionnaires) : ventes et quantités en cours,
-  caisses ouvertes et fermées, dernière mise à jour de chaque caisse.
-- Bilan : total, détail par produit, par mode de paiement, par caisse et
-  par jour, heures de pointe, produits les plus et les moins vendus.
-- Membres : liste des membres de l'association dans les Paramètres (responsable : avec les actions ;
-  gestionnaire : en lecture seule ; bénévole : pas de liste), avec leur statut (bénévole, gestionnaire en
-  attente, gestionnaire) et une note « Qui peut quoi » (décision 71).
-- Extraction et modèle (gestion, depuis l'écran de l'association, décisions 72 à 74) : modèle Excel vierge
-  générique, données d'un menu de l'association, export d'un tournoi clôturé, comparateur de deux tournois
-  (côte à côte, écarts, export Excel). Glisser vers le bas relit les données sur les écrans principaux
-  (décision 70) ; l'avertissement de stock suit le ticket (décision 69).
-- Prêt pour le tournoi (décisions 75 à 79) : chaque fichier s'enregistre sur le téléphone ou se partage ;
-  un seul import, par un assistant dans « Extraction et modèle » ; ajout d'un produit à un événement ;
-  annulation d'un changement de source de la prévision ; heure de la dernière actualisation ; Paramètres
-  et Courses rangés en cartes.
+Code : `lib/` à plat (écrans `ecran_*.dart`, dépôts `depot_*.dart`, logique métier), règles d'accès et leurs tests dans `tests_regles/`. **Modules utilisés :** 23 (plus de plafond, décision 41).
 
-## 5. Hors périmètre
+## 4. FONCTIONNALITÉS
+
+**✅ Stables**
+- Menus réutilisables (catalogue sans stock, décision 45) : prix, type de produit (composé avec recette, unité, part, litre), provenance, ratios, consommation par personne et par jour.
+- Images : modèle intégré ; photo de l'association réduite en vignette et stockée avec le produit.
+- Événement : menu associé, modes de paiement autorisés, gymnases et stock propres à l'événement, préparation (stock de départ, prévision), courses en plusieurs validations, report de stock à la clôture.
+- Caisse : icônes illustrées, total automatique, monnaie à rendre facultative, sans réseau avec envoi automatique, corrections et annulations tracées (qui, quand, montant).
+- Clôture : récapitulatif par caisse, clôture de l'événement quand toutes les caisses sont clôturées, clôture forcée par un gestionnaire identifié avec signalement des ventes manquantes.
+- Suivi en direct (gestionnaires) et Bilan (total, par produit, mode de paiement, caisse et jour, heures de pointe, produits les plus et les moins vendus).
+- Membres dans les Paramètres, avec statut et note « Qui peut quoi » (décision 71).
+- Extraction et modèle (décisions 72 à 74) : modèle Excel, données d'un menu, export d'un tournoi clôturé, comparateur de deux tournois ; glisser vers le bas relit les données (décision 70).
+
+**🚧 En cours** (branche `claude/lot-a-tournoi`, mission en pause)
+- Prêt pour le tournoi (décisions 75 à 84) : enregistrement ou partage de chaque fichier, import unique par assistant, ajout d'un produit à un événement, annulation d'un changement de source de la prévision, heure de dernière actualisation, Paramètres et Courses en cartes (A2, A3, A7, A8 en partie ; A9 à faire ; A10 commencée).
+
+**❌ Bugs connus**
+- Parcours de test rouges connus (libellés périmés) : section 10.
+
+**🔒 Hors scope**
 - Notifications push.
 - Prévision automatique des courses qui s'impose : seul un pré-remplissage modifiable existe (décision 42).
+
+## 5. RÈGLES SPÉCIFIQUES AU PROJET
+
+- 5 fichiers .md au plus (limite atteinte avec PLAN_STOCK_COURSES.md) ; aucune dépendance sans l'accord de Kinder.
+- Règles d'accès déployées seulement après leurs tests : `firebase deploy --only firestore:rules --project le-comptoir-60ba8`.
+- Une requête de règles évalue 1000 expressions au plus : pas de contrôle lourd par ingrédient sans mesurer.
+- Les fichiers `lib/*.dart` sont en CRLF.
+- Autre poste : copier ou régénérer les fichiers hors git (`flutterfire configure --project le-comptoir-60ba8`) et ajouter l'empreinte SHA-1 du poste dans Firebase, sinon la connexion Google échoue.
 
 ## 6. Décisions figées (01/10/2026)
 1. L'association est l'entité mère ; un seul code d'accès, celui de
@@ -337,206 +337,52 @@ les buvettes de la saison.
 82. Courses (complète 79 d ; validée le 12/11/2026) : (a) « Il reste » s'affiche « En stock : n [unité] » avec un bouton « Modifier » qui ouvre la saisie (les restes d'ingrédients ne se saisissent que là tant que le point 6 du lot B n'est pas fait) ; (b) cocher un article = « dans le panier » : réversible, partagé entre téléphones, sans effet sur le stock ; seul « Valider les courses (n / m cochés) », en bas, met le stock à jour avec les quantités et prix réels ; (c) le bloc « Quantités par produit » quitte les Courses pour la Préparation, à côté de la prévision, sous le titre « Ce qu'on prévoit de vendre ». Aucun calcul ne change.
 83. Unités affichées (validée le 12/11/2026) : à côté de chaque quantité de stock (Stock de départ, Gymnases et stock, caisse, Courses, Bilan), l'unité d'achat et, s'il y en a une, l'unité de vente : « 3 bouteilles · 24 verres », « 2 gâteaux · 16 parts ». Affichage seul, aucun calcul ne change.
 84. Classeur du club (précise 77, remplace la réponse T3 du 11/11/2026 ; validée le 12/11/2026) : le classeur porte le menu (produits, prix, type, mesures, rayon, consommation) et les recettes ; à l'import, un menu de même nom déjà présent est repris tel quel, sans doublon ni modification.
+85. Version 1.6.0 et garde-fou (validée par Kinder le 12/11/2026) : la 1.5.0 (lot A) reste la version du tournoi du week-end. Les points 4, 6 et 8 de la note « Clôture du tournoi » et la simulation complète forment la version 1.6.0 (mission « Calcul du club »). Elle ne sert ce week-end que pour ce que Kinder décide de prendre, au vu de la simulation ; sans son choix, la 1.5.0 reste installée.
+86. Calcul du club (point 4 ; validée par Kinder le 12/11/2026) : la prévision suit la méthode du classeur d'origine du club : repas d'un gymnase pour un jour (joueuses et accompagnateurs, bénévoles et famille, spectateurs ; midi et soir) × pourcentage du groupe ce jour × part du produit dans son groupe ce jour. Dans l'esprit et le design de l'application : cartes, vocabulaire et palette du lot A, pourcentages pré-remplis par l'import, rien ne recopie l'allure des feuilles Excel.
+87. Événements existants (validée par Kinder le 12/11/2026) : le calcul du club s'applique à un événement dès que ses repas sont détaillés jour par jour ; sinon l'ancien calcul (personnes × jours × consommation) reste, sans aucun changement de ses données. Aucune reprise automatique des événements existants.
+88. Groupes de consommation (validée par Kinder le 12/11/2026) : les groupes du club (Plat, Dessert + 4 h, Fruit, Barres, Boissons froides, Bière, Boissons chaudes…) vivent dans la Prévision de l'événement, pas dans le menu (le menu et ses familles ne changent pas). Une carte par groupe : pourcentage de chaque jour, produits avec leur part de chaque jour (le classeur d'origine fait varier les parts d'un jour à l'autre), contrôle « 100 % ». Sources comme la prévision : classeur, événement passé, à la main.
+89. Stock des ingrédients en Préparation (point 6 ; validée par Kinder le 12/11/2026) : la carte « Stock de départ » de la Préparation gagne une partie « Ingrédients et emballages » ; c'est le même chiffre que « En stock » de la page Courses (décision 82), pour tout l'événement. Aucun calcul ne change : produits finis et ingrédients en stock sont déjà déduits des courses.
+90. Page de l'article (point 8 ; validée par Kinder le 12/11/2026) : la boîte de dialogue de l'article devient une page en cinq cartes (Identité, Mesure, Composition, Provenance et rayon, Consommation habituelle), « Enregistrer » principal, « Supprimer » en brique avec confirmation. Aucun nouveau « rebond » : la comparaison « réel contre prévu » dans le Bilan est remise après le tournoi.
+91. Classeur du club, feuilles Repas et Groupes (validée par Kinder le 12/11/2026) : le modèle et le classeur du club gagnent deux feuilles, « Repas » (par gymnase et par jour, les trois catégories, midi et soir, des nombres seulement) et « Groupes » (pourcentage par jour, produits et parts par jour). Le classeur du club est rempli par Claude Code d'après le classeur d'origine, sans aucun nom ; l'application ne lit pas le classeur d'origine tel quel. L'assistant d'import (décision 77) lit ces feuilles.
+92. Simulation complète (validée par Kinder le 12/11/2026) : un parcours sur émulateur, tournoi à 2 gymnases et 2 jours sur les chiffres de l'an dernier, avec quatre preuves : (1) quantités prévues égales à celles du classeur d'origine, par produit, gymnase et jour (la preuve qui décide pour le week-end) ; (2) stock de départ en produits finis et en ingrédients, deux séries de courses cochées puis validées ; (3) ventes générées sur 4 caisses et 2 jours ; (4) bilan exact au centime. Sans le test des deux associations (point 2, après le tournoi).
 
-## 7. Points ouverts
-- **Mission « Clôture du tournoi » (11/11/2026 au soir, phase 1, rien de figé)** : douze retours de Kinder et relevé des deux classeurs du club consignés dans PLAN_STOCK_COURSES.md section 17 ; questions à trancher en phase 2 : sens de « ratio du nombre de personnes », menu et recettes dans le classeur (revient sur la réponse T3), place du bloc « Quantités par produit », association active quand un membre en a plusieurs. À challenger : « plusieurs associations par membre » change le modèle de comptes (un téléphone = une association aujourd'hui) et touche les décisions 19 et 23.
-- Retours de Kinder du 01/11/2026 (R1 à R5, écrits sur la branche en ligne `claude/doc-stock-management-dhutbe`, jamais fusionnée) : R1 fait (étape 4), R2 à R5 repris par les décisions 53 à 59. La branche peut être supprimée sur accord de Kinder.
-- Défauts relevés au test de Kinder (29/10/2026) : module Courses introuvable à l'écran ; menu et événement confondus ; onglet « Gymnases et stock » non conforme au thème (décision 49). Plan validé le 29/10/2026 : chantier B1 à B6 dans PLAN_STOCK_COURSES.md, section 5 bis (prochaine : phase 5, cadrage de B1, après initialisation de graphify).
-- Menu type prêt à l'emploi : en place avec des produits génériques
-  (`assets/menu_type.json`) ; devient le modèle générique (décision 37). Reste à recevoir : les prix de la carte et l'estimation des courses de Kinder (base du modèle). Exemples cités
-  au départ, non figés : croque-monsieur, salade, fruits, thé, café,
-  barre chocolatée, soda.
-- **Paiement carte avec Monetico (piste A, en phase 2 de cadrage, 18/10/2026 — rien de figé)**
-  - Besoin : le club (seul club visé pour l'instant) encaisse la carte avec l'appli Monetico Tap to
-    Pay (Crédit Mutuel) sur Android ; ses bénévoles saisissent donc chaque montant deux fois
-    (Le Comptoir puis Monetico).
-  - Orientations prises par Kinder : le mode « Carte » actuel reste inchangé ; à l'ouverture de la
-    caisse, proposer d'associer Monetico à cette caisse ; le niveau de liaison sera choisi selon ce
-    que Monetico permet. Hypothèse à confirmer : plusieurs téléphones, chacun connecté au compte
-    Monetico du club par identifiant et mot de passe.
-  - Proposition de Claude (non validée) : Le Comptoir ne fait que vérifier que Monetico est installé
-    sur le téléphone ; il ne connaît jamais les identifiants Monetico du club.
-  - Trois niveaux possibles : (1) liaison complète, Le Comptoir envoie le montant à Monetico et
-    récupère accepté / refusé (exige que Monetico le permette, non documenté publiquement) ;
-    (2) bouton qui ouvre Monetico, le montant est retapé (toujours possible) ; (3) contrôle en fin
-    d'événement, total « Carte » du bilan à comparer au relevé Monetico (toujours possible).
-  - Faits vérifiés (sites Crédit Mutuel / CIC / Monetico, 18/10/2026) : Android 12 ou plus + NFC,
-    réseau nécessaire au paiement, code PIN au-delà de 50 €. Tarifs associations : 10 € HT puis
-    1,70 % + 0,15 €, ou 5 € HT/mois puis 1,00 % + 0,15 €. Appli Android : `com.ei.softpos`.
-    « S'intègre aux solutions d'encaissement » est annoncé sans aucun détail.
-  - Piste B écartée pour l'instant (autre prestataire, Stripe par ex.) : changement de banque
-    d'encaissement, serveur donc forfait Firebase payant, Android 13 minimum, réseau obligatoire.
-  - **Prochaines actions** : (a) Kinder obtient les accès Monetico du club pour tester sur son propre
-    téléphone ; (b) téléphone branché au PC, lire ce que l'appli `com.ei.softpos` accepte de recevoir
-    des autres applis (lecture seule, demande l'outillage Android et le mode développeur) ;
-    (c) en parallèle, question au conseiller Crédit Mutuel : une autre appli peut-elle ouvrir Monetico
-    avec un montant et récupérer le résultat ? documentation et coût ? un contrat sur plusieurs
-    téléphones ?
-  - Points ouverts : redemander l'association à chaque ouverture de caisse ou la retenir sur le
-    téléphone ? que fait la caisse si le paiement carte échoue faute de réseau ?
+## 7. FICHIERS DE DOCUMENTATION
 
-## 8. Plan (validé le 01/10/2026)
-Règle : chaque étape est validée par des tests automatiques lancés et
-réussis par Claude (logique, écrans simulés, droits sur copie locale de
-Firebase, coupure réseau simulée). Kinder ne teste qu'une fois, à la
-fin (étape 14). Une pause guidée est faite quand il faut configurer un
-service.
+| Fichier | Statut | Note |
+|---|---|---|
+| PROJET_CONTEXTE.md | ✅ Obligatoire | cette fiche, seule à faire foi (la copie `Le_Comptoir_calcul_club` renvoie ici) |
+| CHANGELOG.md | ✅ Obligatoire | historique, dont le détail retiré de la fiche le 2026-12-16 |
+| PLAN_STOCK_COURSES.md | ✅ | plans et suivi des missions depuis le 27/10/2026 (sections 17 à 19 : Clôture du tournoi, lot A, Calcul du club) |
+| PLAN_GYMNASES.md | ✅ | plan du chantier gymnases (M1 à M6) |
+| RECETTE.md | ✅ | test unique de Kinder sur téléphones |
 
-1. Caisse minimale : produits en dur, total automatique, remise à zéro.
-   Aucun service.
-   -- PAUSE SERVICES : création du projet Firebase, base de données,
-   connexion invisible et Google, application Android (Kinder guidé pas
-   à pas) --
-2. Fondation Firebase : démarrage, connexion invisible, accès base.
-3. Association et code : création, rejoindre par code et prénom, code
-   régénérable (l'ancien cesse de marcher).
-4. Connexion Google et rôles : responsable, gestionnaire, bénévole et
-   leurs droits.
-5. Menus : produits, prix, stock optionnel.
-6. Événements : menu associé, modes de paiement autorisés ; le
-   bénévole ne voit que les événements en cours.
-7. Caisse réelle : caisse au nom du bénévole, ventes, modes autorisés,
-   monnaie à rendre facultative, hors réseau avec envoi automatique.
-8. Corrections et annulations tracées (qui, quand, montant).
-9. Clôtures : récapitulatif, caisse, événement, clôture forcée.
-10. Membres et gestionnaires : statuts, « en attente », pastille « +1 ».
-11. Suivi en direct.
-12. Bilan.
-13. Images (modèles, photo en vignette) et menu type.
-14. Recette finale : parcours complet automatique, fabrication de
-    l'application Android, test unique par Kinder.
+Pas de CLAUDE.md propre au projet : à vérifier. Maximum 5 fichiers .md : limite atteinte.
 
-Dépendances à demander avant ajout : connexion Google (étape 4),
-gestion des photos (étape 13).
+## 8. SESSION EN COURS
 
-### Plan du chantier « Stock et courses » (validé le 27/10/2026, décisions 33 à 41)
-Une étape à la fois ; chaque étape a un critère écrit par Kinder avant tout code (phase de cadrage).
-1. Types de produit et recettes dans le menu (composé, unité, part, litre avec ratio litres/verres) et consommation par personne et par jour.
-2. Modèle générique : partir du modèle, copier un menu ou partir de zéro ; carte de 10 produits avec logos.
-3. Stock par rôle : saisie et modification par la gestion, ajout de parts par le bénévole, total de référence enregistré à chaque modification.
-4. Caisse : produit coloré en rupture, alerte sous 10 % du dernier total, vente et stock écrits dans un même lot.
-5. Courses, préparation : réglages de l'événement (personnes par gymnase, jours), quantités pré-remplies et modifiables, ingrédients calculés, « ce qu'il reste », suggestions de stock bas.
-6. Courses, validation : quantités réellement achetées, calcul inverse (ingrédient limitant), mise à jour du stock, coût total.
-7. Bilan et export : coût des courses déduit au bilan, export CSV.
-8. Recette : parcours complet automatique, test de Kinder, mesure des lectures du suivi en direct.
-Détail, points à trancher à chaque cadrage et suivi : PLAN_STOCK_COURSES.md.
-Ordre : l'étape 3 précède la 4 (l'alerte a besoin du total de référence). Monetico : chantier à part, en dernier.
+**Graphify :** ☐ GRAPH_REPORT.md lu | ☐ Absent → signalé et `/graphify` proposé, Kinder décide (R28)
+**Objectif de la session :**
+**Fichiers concernés :**
+**Hors scope cette session :**
+**Résultat fin de session :**
+**Graphe mis à jour :** ☐ Oui (`graphify . --update`) | ☐ Non (aucun fichier modifié)
 
-## 9. Références techniques (01/10/2026)
-- Projet Firebase : `le-comptoir-60ba8` (n° 522645235489), plan Spark
-  (gratuit).
-- Base Firestore `(default)`, mode natif, région europe-west3
-  (Francfort) — irréversible.
-- Connexions activées : anonyme et Google.
-- Application Android : `fr.lecomptoir.le_comptoir`, empreinte de
-  signature de débogage du poste de Kinder enregistrée.
-- Fichier `android/app/google-services.json` : configuration publique
-  Firebase, intégrée au projet.
+## 9. BACKLOG
 
-## 10. Tests (comment on valide chaque étape)
-- Logique et écrans : `flutter test`
-- Règles d'accès sur copie locale de Firebase :
-  `powershell -File tests_regles/lancer.ps1`
-- Parcours sur émulateur Android (copie locale de Firebase) :
-  `powershell -File tests_regles/lancer_integration.ps1`
-  (émulateur Android dédié `LC2` à démarrer avant)
+> Ordre repris de la REPRISE du 2026-12-12 (lot A d'abord, puis les missions en attente dans leur numéro d'origine) ; à revoir par Kinder à la reprise.
 
-## 11. Recette finale (02-03/10/2026)
-- Étapes 1 à 13 du plan terminées et testées ; étape 14 : recette automatique
-  d'un week-end complet (tous les rôles, du menu type au bilan, avec annulation,
-  correction, clôture, réouverture, clôture forcée et coupure de réseau), bilan
-  vérifié chiffre par chiffre contre un calcul fait à la main.
-- Application de recette : `recette/le-comptoir-recette.apk` (signée avec la clé
-  d'essai du poste : pas publiable sur le Play Store). Test unique de Kinder :
-  voir `RECETTE.md`.
-- Revue (04/10/2026, après le chantier gymnases) : 22 modules sur 24, 4 fichiers de
-  documentation sur 5, aucune structure vide, uniquement les dépendances accordées
-  (dont qr_flutter et mobile_scanner).
-- Écran Paramètres avec suppression de l'association et retrait d'un membre :
-  ajoutés après la recette (décision 23). Menu type réel à fournir.
-- Point ouvert : un gestionnaire peut-il changer le code d'accès ?
+1. **Prêt pour le tournoi = lot A** (décisions 75 à 84) — reprise à l'étape A2, branche `claude/lot-a-tournoi` ; état réel et reste en PLAN_STOCK_COURSES.md 18.7, prompt de la session mère en 18.8 ; critère complet au CHANGELOG du 2026-12-16.
+2. **Plan initial (étapes 1 à 14)** — application complète, mais le test unique de Kinder sur téléphones (RECETTE.md) n'est pas fait et aucun critère de fin n'est écrit.
+3. **Publication Play Store : débloquer le passage en production** (demandée par Kinder le 2026-11-28) — les 3 conditions de Google sont remplies et le bouton « Demander à publier en production » est présent ; Kinder signale des problèmes : blocage exact à décrire au cadrage.
+4. **Menu, événement et courses (B1 à B6)** — vérifiée par une autre IA le 05/11/2026 ; reste le test et la capture de Kinder (B6).
+5. **Banc d'essai** — réflexion faite le 18/11/2026 (plan E1 à E7 validé, Plan prêt différé, branche `claude/cadrage-banc`), reste le chantier ; détail au CHANGELOG du 2026-12-16.
+6. **Clôture du tournoi** (phase 1 seulement, rien de figé) — note en PLAN_STOCK_COURSES.md section 17 ; points 1, 3, 5, 7, 9 à 12 passés au lot A, points 4, 6, 8 et la simulation à « Calcul du club » ; reste après le tournoi : point 2 (plusieurs associations), Bilan « réel contre prévu », durée des Courses gardée d'une ouverture à l'autre (sections 18 et 19).
+7. **Calcul du club = version 1.6.0** (points 4, 6, 8 de « Clôture du tournoi » et simulation complète ; décisions 85 à 92) — **Plan prêt** (plan, critères et préalables validés par Kinder le 12/11/2026). Départ anticipé décidé par Kinder le 12/11/2026 sans attendre la fusion du lot A (écart à R29), dans le second dossier `Le_Comptoir_calcul_club`, branche `claude/calcul-club` ; plan V1 à V9 et prompt de la session mère en PLAN_STOCK_COURSES.md section 19 de cette branche (conditions en 19.5). La 1.5.0 reste la version du tournoi ; Kinder dit ce qu'il prend de la 1.6.0 au vu de la simulation. À vérifier : la branche porte déjà des étapes codées jusqu'à V8 (13/11/2026) et un prompt de vérification (19.6), non fusionnés. Critère : dans un tournoi à 2 gymnases et 2 jours, j'importe le classeur de notre club : les repas jour par jour et les groupes du club sont en place, et les quantités prévues sont celles de notre classeur d'origine ; je saisis mes ingrédients en stock dans la Préparation et les courses en tiennent compte ; la fiche d'un article s'ouvre en cinq cartes ; la simulation complète du tournoi sur les chiffres de l'an dernier va jusqu'au bilan, juste au centime.
 
-## 12. État au 28/10/2026 et reprise sur un autre poste
-**Où on en est**
-- Application complète (étapes 1 à 15, gymnases M1-M6, images modifiables depuis l'événement, bilan redessiné,
-  thème a1, logo et icône). Vérifié le 05/10/2026 : analyse sans erreur, 141 tests de logique et d'écrans,
-  132 tests de règles, 19 parcours Android, tous verts. Règles d'accès déployées sur le vrai projet.
-- APK de recette à jour (`recette/le-comptoir-recette.apk`, non suivi par git : à reconstruire, voir plus bas).
-- Mission Retours du terrain (11/11/2026) : F1 à F7, 466 tests de logique et d'écrans, 255 tests de règles, parcours Android de chaque étape verts (parcours `parcours_retours_terrain_test` vert ; ses captures sont facultatives : sur l'émulateur du poste, la conversion de la surface en image fige les parcours à captures, `parcours_ergonomie_test` y compris). Rouges déjà présents avant la mission : `evenements_test`, `menus_test`, `images_test` (libellés périmés). APK 1.4.0+5.
-- Mission Ergonomie de la gestion (08/11/2026) : 439 tests, 254 tests de règles, analyse sans erreur, parcours `parcours_ergonomie_test.dart` réussi ; APK 1.3.0+4. Pour lancer les émulateurs Firebase : Java 21 ou plus (celui d'Android Studio : `C:\Program Files\Android\Android Studio\jbr`), car Java 8 passe en premier sur ce poste.
-- **Reste à faire, dans cet ordre** : (1) test unique de Kinder sur téléphones (`RECETTE.md`) puis corrections ;
-  (2) publication Play Store (en cours, 06/10/2026) : **fait** : application créée dans la Play Console
-  (`fr.lecomptoir.le_comptoir`, gratuite, fr-FR), clé d'envoi dédiée (`V:\DEV\keys\le-comptoir-upload.jks` + `le-comptoir-key.properties` ;
-  copie hors poste à faire par Kinder), `build.gradle.kts` signe avec elle via `android/key.properties` (hors git),
-  version 1.0.0+1 envoyée en test interne (Play App Signing actif), empreintes Play + clé d'envoi ajoutées dans Firebase,
-  politique de confidentialité en ligne (`docs/confidentialite.html`, GitHub Pages sur `main` /docs :
-  https://kinder2149.github.io/Le_comptoir/confidentialite.html), image de présentation 1024x500, 6 captures
-  (`play_store/captures/`, régénérables par `lancer_captures.ps1`), textes de la fiche (`play_store/textes_fiche.txt`).
-  **Reste** : test de la connexion Google sur téléphone depuis l'installation Play (sinon re-télécharger
-  `google-services.json` et envoyer 1.0.1) ; remplir la fiche et les questionnaires Play Console (sécurité des données,
-  classification, public cible, pubs : non) ; test fermé obligatoire (12 testeurs, 14 jours, liste « Testeur PaperClip » de 22) ;
-  puis demande d'accès à la production.
-  (3) front : missions (b) caisse, (c) accueil/association, (d) événement/suivi/gymnases, (e) bilan/menus/paramètres, (f) finitions.
-  (4) paiement carte avec Monetico : exploration en cours, voir section 7 (18/10/2026).
-- **Chantier « Stock et courses » (décisions 33 à 43, PLAN_STOCK_COURSES.md)** : étape 1 (types de produit et recettes) implémentée et testée le 28/10/2026 sur la branche `claude/comptoir-app-refinement-cnuyb4` (analyse sans erreur, 162 tests, 146 tests de règles, 18 parcours Android). Règles déployées sur le vrai projet le 28/10/2026 (accord de Kinder). Reste pour l'étape 1 : vérification par une autre IA et capture de Kinder (le test sur téléphones se fera à la fin des étapes). Étape 2 (modèle générique et logos) implémentée et testée le 28/10/2026 (166 tests, 147 tests de règles, 19 parcours Android) ; clé `tarte` des règles déployée le 28/10/2026 (accord de Kinder) ; reste la vérification par une autre IA et la capture de Kinder. Étape 3 (stock par rôle : ajout de parts par le bénévole, total de référence, signal « vide ») implémentée et testée le 28/10/2026 (166 tests, 155 tests de règles, 21 parcours Android) ; règles (champ `reference`, sous-collection `vides`) déployées le 28/10/2026 (accord de Kinder) ; reste la vérification par une autre IA et la capture de Kinder. Étape 4 (caisse : rupture, stock bas, « vide », vente et stock dans un même lot) implémentée et testée le 28/10/2026 (175 tests, 157 tests de règles, 22 parcours Android) ; règles inchangées ; reste la vérification par une autre IA et la capture de Kinder. Étape 5 (courses : préparation) implémentée et testée le 28/10/2026 (187 tests, 162 tests de règles, 23 parcours Android) ; règles (nbJours, personnes, courses/liste) déployées le 28/10/2026 (accord de Kinder) ; reste la vérification par une autre IA et la capture de Kinder. Étape 6 (courses : validation, calcul inverse, ajout au stock) implémentée et testée le 28/10/2026 (195 tests, 166 tests de règles, 24 parcours Android) ; règles (liste validée) déployées le 28/10/2026 (accord de Kinder) ; reste la vérification par une autre IA et la capture de Kinder. Étape 7 (bilan : coût et résultat des courses ; export CSV par la feuille de partage, dépendance `share_plus` accordée par Kinder) implémentée et testée le 28/10/2026 (210 tests, 166 tests de règles, 24 parcours Android) ; règles inchangées ; reste la vérification par une autre IA et la capture de Kinder. Étape 8 (recette) implémentée et testée le 28/10/2026 : parcours complet automatique, lectures mesurées et optimisées (écoute des stocks partagée ; 3 gymnases ≈ 39 % du quota, 8 gymnases ≈ 79 %), version 1.1.0 et APK de recette reconstruit (signé avec la clé de publication ; désinstaller l'ancienne version), 210 tests, 166 tests de règles, 26 parcours Android. Vérification indépendante faite le 29/10/2026 (11 critères réussis, aucun défaut bloquant ; compteur de gymnases verrouillé dans les règles (déployées le 29/10/2026, accord de Kinder) ; lectures corrigées à la hausse, voir section 10 du plan). Reste : test de Kinder sur téléphones, puis fusion dans `main` sur son accord.
-- Piège des règles : une requête évalue 1000 expressions au plus ; ne pas ajouter de contrôles lourds par ingrédient sans mesurer.
-- Points ouverts : un gestionnaire peut-il changer le code d'accès ? Prix réels du modèle à fournir.
+## 10. TESTS ET BANC D'ESSAI
 
-**Reprendre sur un autre poste** (fichiers volontairement absents de git) :
-- `lib/firebase_options.dart` et `android/app/google-services.json` : à copier depuis l'autre poste, ou à régénérer avec
-  `flutterfire configure --project le-comptoir-60ba8` (application Android `fr.lecomptoir.le_comptoir`). Sans eux,
-  l'application et `test/ecran_caisse_test.dart` ne se compilent pas.
-- Empreinte de signature : celle du poste est enregistrée dans Firebase. Un autre poste a une autre clé de débogage : ajouter
-  son empreinte SHA-1 dans la console Firebase, sinon la connexion Google échoue sur l'APK construit là-bas.
-- Outils : Flutter, Node (pour `firebase-tools`), Java 21 (jbr d'Android Studio) pour les émulateurs Firebase, émulateur Android
-  `LC2` (jamais `Medium_Phone`). Lancer les émulateurs avec `-gpu swiftshader_indirect -no-snapshot -no-audio`.
-- Commandes : `flutter analyze`, `flutter test`, `powershell -File tests_regles/lancer.ps1`,
-  `powershell -File tests_regles/lancer_integration.ps1` (~25 min, en arrière-plan),
-  `flutter build apk --release` puis copie de `build/app/outputs/flutter-apk/app-release.apk` vers `recette/`.
-- Déployer les règles (seulement après leurs tests) : `firebase deploy --only firestore:rules --project le-comptoir-60ba8`.
-- Pièges : après `ouvrirCaisse` dans un test, toujours `await db.waitForPendingWrites()` ; les fichiers `lib/*.dart` sont en CRLF ;
-  deux fichiers de test qui partagent l'émulateur ne réutilisent pas la même adresse e-mail.
-- Limites de Kinder : plus de plafond de modules (décision 41, 23 utilisés), 5 fichiers .md max (5 : limite atteinte avec PLAN_STOCK_COURSES.md), aucune dépendance sans son accord.
-
----
-
-## 13. BACKLOG
-
-### Sorti du bloc STATUT le 2026-12-12
-
-MISSION : Ergonomie de la gestion (décisions 61 à 67, figée le 07/11/2026) — Close
-  Détail : Close le 11/11/2026 sur décision de Kinder, SANS vérification par une autre IA (écart à R9 assumé par Kinder) — E1 à E9 implémentées et testées le 08/11/2026 (PLAN_STOCK_COURSES.md section 14 ; version 1.3.0), fusionnée dans `main` le 11/11/2026 sur accord écrit de Kinder — critère : j'ouvre un tournoi et je vois tout de suite où j'en suis (Avant, Pendant ou Après) et ce qu'il me reste à faire ; je saisis mon stock de départ gymnase par gymnase, produits rangés par familles ; je vérifie la prévision en une page ; je fais les courses en magasin avec une liste rangée par rayons que je coche ; je télécharge l'Excel : il est propre, expliqué et aux couleurs de l'application, et je peux le remplir puis le réimporter
-MISSION : Retours du terrain (décisions 68 à 74, plan et critères validés par Kinder le 11/11/2026) — Close
-  Détail : Implémentée et testée par Claude le 11/11/2026 sur la branche `claude/retours-terrain` (F1 à F7, PLAN_STOCK_COURSES.md section 15 ; règles d'accès inchangées, rien à déployer ; APK de recette 1.4.0 dans `recette/`), vérifiée par une autre IA le 11/11/2026 (critères 1 à 4 réussis), fusionnée dans `main` le 11/11/2026 sur accord écrit de Kinder (« tu peux fusionner ») — Close le 16/11/2026 (test final de Kinder avec capture : « tout est bon » ; validation finale de Kinder) — critère : sur deux téléphones, je vends sans message de stock fantôme, je vois les ventes de l'autre téléphone, je gère mes membres depuis les Paramètres, et depuis l'écran Extraction et modèle je télécharge le modèle, les données de l'association et l'export d'un tournoi, et je compare deux tournois
-MISSION : Plan initial (étapes 1 à 14) — En attente (1)
-  Détail : application complète (étapes 1 à 15), mais le test unique de Kinder sur téléphones (RECETTE.md) n'est pas fait et aucun critère de fin n'est écrit : pas close
-MISSION : Publication Play Store : débloquer le passage en production (application en test fermé, demandée par Kinder le 2026-11-28, voir section 12) — En attente (2)
-  Détail : constat Play Console du 2026-11-28 : les 3 conditions de Google sont remplies (version de test fermé, au moins 12 testeurs, 14 jours) et le bouton « Demander à publier en production » est présent ; Kinder signale des problèmes : message ou blocage exact à décrire au cadrage
-MISSION : Stock et courses (étapes 1 à 8) — Close
-  Détail : Close le 16/11/2026 (test final de Kinder avec capture : « tout est bon » ; validation finale de Kinder)
-MISSION : Menu, événement et courses (B1 à B6, plan validé le 29/10/2026) — En attente (3)
-  Détail : vérifiée par une autre IA le 05/11/2026 ; reste le test et la capture de Kinder (B6)
-  Étape : B1 Menu = catalogue sans stock — Close — critère : aucun stock dans un menu, provenance acheté / apporté par produit
-  Étape : B2 Ratios et consommation par catégorie — Close — critère : 1 gâteau = n parts, ratio à zéro refusé
-  Étape : B3 Gymnases et stock côté événement — Close — critère : stock propre à l'événement, vendu et reste exacts après 3 ventes
-  Étape : B4 Courses depuis Gymnases et stock — Close — critère : demi-journée, jour complet ou plus, estimation modifiable
-  Étape : B5 Clôture et report de stock — Close — critère : 6 L de soda et 2 L de café gardés repris au prochain événement
-  Étape : B6 Clôture de mission — Vérification par une autre IA faite le 05/11/2026 (B1 à B5 et C1 réussis, texte en PLAN_STOCK_COURSES.md section 12), en attente du test et de la capture de Kinder — critère : verdict réussi/échoué par critère rendu par une autre IA
-MISSION : C1 Courses en plusieurs validations et partage de la liste (décision 52, tri du 30/10/2026) — Close
-  Détail : Close le 16/11/2026 (test final de Kinder avec capture : « tout est bon » ; validation finale de Kinder) — Implémentée et testée par Claude le 30/10/2026, fusionnée dans `main` (règles déployées le 30/10/2026), vérifiée par une autre IA le 05/11/2026, reste le test et la capture de Kinder — critère : je valide 40 croques le matin puis 40 de plus l'après-midi, le stock affiche 80 et le coût cumulé ; la liste de courses se partage en texte ou CSV
-MISSION : Préparer l'événement (décisions 53 à 60, figée le 06/11/2026) — Close
-  Détail : Implémentée et testée par Claude les 06 et 07/11/2026 sur la branche `claude/preparation-evenement` (P1 à P11, PLAN_STOCK_COURSES.md section 13 ; règles déployées ; APK de recette 1.2.0 dans `recette/`), vérifiée par une autre IA le 07/11/2026 (tous critères réussis), testée et validée par Kinder le 07/11/2026, fusionnée dans `main` le 07/11/2026 — critère : je crée un événement, je télécharge le modèle Excel, je le remplis avec les chiffres de l'an passé et je l'importe ; dans Préparation, je retrouve mon stock de départ et une prévision calculée d'après l'an passé, je corrige un chiffre, je lance les courses ; à la fin du tournoi, j'exporte le même classeur rempli
-MISSION : Banc d'essai (méthode v7.2, R34 et R35 ; ajoutée le 11/11/2026 sur demande de Kinder) — En attente (4)
-  Détail : réflexion faite le 18/11/2026 (plan E1 à E7 validé, Plan prêt différé, branche claude/cadrage-banc), reste le chantier ; à y trancher : base Firestore simulée (dépendance de test), permission pour le banc d'arrêter les processus qu'il a lui-même lancés ; contenu prévu : banc, regroupement des parcours en un lancement, trois rouges connus (`evenements_test`, `menus_test`, `images_test`) et `parcours_ergonomie_test`, repères par clés — critère : je lance le banc d'une seule commande ; il prépare le poste, joue toute la suite et m'affiche une page avec vert ou rouge par parcours et les durées relevées (préparation, N1, un N2, N3, ouverture en démonstration), leur total pour une mission type à côté des 7 à 8 heures de « Retours du terrain » ; puis l'application s'ouvre en mode démonstration sur l'émulateur sans redémarrage
-MISSION : Prêt pour le tournoi = lot A du plan complet (décisions 75 à 84 ; T1 à T9 validés le 11/11/2026, élargis aux points 1, 3, 5, 7, 9 à 12 de « Clôture du tournoi » en A1 à A10, découpage, décisions 80 à 84 et critères validés par Kinder le 12/11/2026) — En attente
-  Détail : En attente (mise en pause du projet le 24/11/2026, mise à plat v7.7 : limite de 5 projets actifs ; reprise du 12/11/2026 à reprendre à A2) — passait devant « Banc d'essai » (tournoi du week-end) ; A1, A4, A5, A6 faites (T1, T4, T5, T6), A2, A3, A7, A8 en partie (T2, T3, T7, T8), A9 à faire, A10 commencée ; branche `claude/lot-a-tournoi` ; état réel et reste en PLAN_STOCK_COURSES.md 18.7, prompt de la session mère en 18.8 — critère : dans l'association test, depuis Extraction et modèle, j'importe le classeur de notre club : le menu, l'an passé, la prévision et le stock de départ du tournoi sont en place sans autre saisie ; j'enregistre un fichier dans Téléchargements ; j'ajoute un produit depuis Produits et images et je le vois en caisse et dans le menu ; dans la prévision j'annule un changement de source ; je vois l'heure de la dernière actualisation ; je change le statut d'un membre ; Paramètres et Courses sont rangés en cartes comme le reste de l'application ; je montre le QR code de l'association depuis Paramètres ; chaque membre a un badge de couleur ; en magasin je coche les articles sans toucher au stock, puis je valide les courses et le stock se met à jour ; chaque stock affiche son unité et ses verres ou parts ; le classeur du club contient le menu et ne le duplique pas à l'import
-MISSION : Clôture du tournoi (retours de Kinder du 11/11/2026 au soir ; phase 1 terminée : note validée par Kinder le 12/11/2026, RIEN DE FIGÉ, aucun critère validé) — En attente (5)
-  Détail : note de cadrage dans PLAN_STOCK_COURSES.md section 17 : douze points à modifier (QR code de l'association à afficher, plusieurs associations avec un rôle par association, Paramètres et rôles en badges de couleur, classeur du club sans perte des effectifs, menu gardé dans le modèle, stock des produits composés et de leurs composants, unités de mesure partout, écran article en cartes, « Il reste » en lecture seule, bloc « Quantités par produit » à ranger, cocher sans valider, verres et parts affichés), conclue par une simulation complète du tournoi sur émulateur (données fictives, de la création au bilan financier) — le 12/11/2026, les points 1, 3, 5, 7, 9, 10, 11 et 12 sont passés au lot A (« Prêt pour le tournoi ») ; reste le lot B après le tournoi (B1 article en cartes, B2 effectifs et pourcentages, B3 stock des composés, B4 plusieurs associations, B5 simulation complète), PLAN_STOCK_COURSES.md section 18 — prochaine : phase 2 du lot B (questions 5 et 6 de 18.3), après le tournoi
-MISSION : Calcul du club = version 1.6.0 — En attente (6)
-  Détail : plan, critères et préalables validés par Kinder le 12/11/2026 ; travail sur la branche `claude/calcul-club` (dossier `Le_Comptoir_calcul_club`, dernière étape codée V8 le 13/11/2026), non fusionnée ; détail en section 19 du PLAN_STOCK_COURSES.md de cette branche ; en attente car projet en pause
-PHASE : en pause — 6 — lot A (« Prêt pour le tournoi ») en reprise : reste A2 → A3 → A7 → A9 → A8 → A10, à mener par une session mère (prompt en PLAN_STOCK_COURSES.md 18.8) ; Retours du terrain close le 16/11/2026
-IDÉES PARQUÉES :
-  - Bloc « matériel » (après la mission Ergonomie de la gestion, case « Matériel » réservée)
-  - Paiement carte avec Monetico (exploration, rien de figé)
-  - Front : missions (b) caisse, (c) accueil/association, (e) bilan/paramètres, (f) finitions ((d) et les menus de (e) repris par la décision 61)
-*(Bloc ajouté le 2026-10-30, validé par Kinder. Étapes B3 et B4 : testées par Claude le 29/10, reste la capture de Kinder.)*
+- Commandes : `flutter analyze`, `flutter test` (N1) ; règles sur copie locale de Firebase : `powershell -File tests_regles/lancer.ps1` ; parcours Android : `powershell -File tests_regles/lancer_integration.ps1` (~25 min, en arrière-plan, émulateur `LC2` démarré avant, jamais `Medium_Phone`, avec `-gpu swiftshader_indirect -no-snapshot -no-audio`) ; APK : `flutter build apk --release` puis copie vers `recette/`.
+- Dernier N3 relevé : 12/11/2026 (lot A, A10), tout vert sauf les rouges connus ; détail au CHANGELOG.
+- Rouges connus : `evenements_test`, `menus_test`, `images_test` (libellés périmés) ; `parcours_ergonomie_test` fige sur ce poste (parcours à captures).
+- Pièges : émulateurs Firebase avec Java 21 (jbr d'Android Studio, Java 8 passe en premier) ; après `ouvrirCaisse`, toujours `await db.waitForPendingWrites()` ; deux fichiers de test qui partagent l'émulateur n'utilisent pas la même adresse e-mail.
+- Banc d'essai : pas encore construit (mission 5 de la section 9).
